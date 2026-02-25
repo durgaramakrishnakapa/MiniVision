@@ -38,11 +38,11 @@ def split_image_into_patches_pil(image: Image.Image):
 
 end = '<|im_end|>\n'
 ans = "<|im_start|>assistant\n The image is taken at"
-human = "<|im_start|>Helix\n"
+human = "<|im_start|>assistant\n"
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 end = '<|im_end|>\n'
 ans = "<|im_start|>assistant\nAnswer:"
-human = "<|im_start|>Helix\n"
+human = "<|im_start|>assistant\n"
 
 
 def default_wrapping(input_text, embed_tokens, tokenizer, image_embeddings_list=None):
@@ -52,14 +52,14 @@ def default_wrapping(input_text, embed_tokens, tokenizer, image_embeddings_list=
 
     if image_embeddings_list is not None:
         system_prompt = (
-            "<|im_start|>system\nYou are a helpful AI assistant named Snizel, trained by Hugging Face<|im_end|>"
+            "<|im_start|>system\nYou are a helpful AI assistant for vision-language tasks<|im_end|>"
             "\n<|im_start|>user\nUse the image data to answer the question below and don't answer anything unnecessary.\n"
         )
         input_text = '\n' + input_text + end + ans
     else:
         system_prompt = (
-            "<|im_start|>system\nYou are a helpful human friend named Helix. You are friendly and helpful.\n"
-            "Nikhil is your friend and a student while you are an assistant.\nComplete your turn of conversation below.\n"
+            "<|im_start|>system\nYou are a helpful AI assistant. You are friendly and helpful.\n"
+            "Complete your turn of conversation below.\n"
             "<|im_end|>\n<|im_start|>user\n"
         )
         input_text = input_text + end + human
